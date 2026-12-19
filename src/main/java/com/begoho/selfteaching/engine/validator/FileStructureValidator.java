@@ -54,7 +54,7 @@ public class FileStructureValidator {
             return Optional.of("`fileName` is required");
         }
         if (!isSafeJavaFileName(fileName)) {
-            return Optional.of("`fileName` must be a Java identifier (optionally ending in .java) and must not include any path separators");
+            return Optional.of("`fileName` must be a simple Java file name: a Java identifier (optionally ending in .java) with no path separators");
         }
 
         // Validate access modifiers for each structure
