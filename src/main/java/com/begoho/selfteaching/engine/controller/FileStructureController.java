@@ -1,6 +1,5 @@
 package com.begoho.selfteaching.engine.controller;
 
-
 import com.begoho.selfteaching.engine.dto.FileStructureRequest;
 import com.begoho.selfteaching.engine.dto.GenerationResponse;
 import com.begoho.selfteaching.engine.service.CodeGenerationService;
@@ -16,7 +15,6 @@ import java.util.Optional;
 @RequestMapping("/v1/file-structure")
 public class FileStructureController {
 
-  //  private final CodeValidationService validationService;
     private final CodeGenerationService generationService;
 
     private final FileStructureValidator validator;
@@ -25,7 +23,6 @@ public class FileStructureController {
         this.validator = validator;
         this.generationService = generationService;
     }
-
 
     @PostMapping("/generate")
     public ResponseEntity<?> validateAndGenerate(@RequestBody FileStructureRequest request) {
@@ -42,9 +39,4 @@ public class FileStructureController {
                     .body(Map.of("error", "Failed to generate Java file: " + e.getMessage()));
         }
     }
-
-   /* @PostMapping("/validate")
-    public ResponseEntity<ValidationResult> validateOnly(@RequestBody FileStructureRequest request) {
-        return ResponseEntity.ok(validationService.validate(request));
-    }*/
 }
